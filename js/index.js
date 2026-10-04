@@ -28,7 +28,7 @@ const save_btn = document.getElementById("save_btn");
 
 save_btn.addEventListener("click", create_resource);
 
-// Parameter access means link/file
+// Parameter "access" means link/file, the way we get to interact with the resource
 function create_resource() {
     const name = document.getElementById("name").value;
     const description = document.getElementById("desc").value;
@@ -49,8 +49,6 @@ function create_resource() {
     close_add_resource_form()
 
     display_resource()
-
-    console.log(`New ID: ${resource.id}`);
 }
 
 // Adding it to the DOM
@@ -64,7 +62,7 @@ function display_resource() {
             <div id="image" class="h-45 bg-[url(/imgs/placeholderimg.jpg)] bg-no-repeat bg-cover relative">
                 <button class="menu_btn text-red-700 absolute top-2 right-2 bg-amber-300">3 dots</button>
                 <div class="option_menu bg-white flex flex-col relative top-10 left-50 z-20 w-30 rounded-md shadow-md hidden">
-                    <button class="hover:bg-gray-900 hover:text-white cursor-pointer">Edit</button>
+                    <button class="edit_card_btn hover:bg-gray-900 hover:text-white cursor-pointer">Edit</button>
                     <button class="hover:bg-gray-900 hover:text-white cursor-pointer">Option 2</button>
                     <button class="hover:bg-gray-900 hover:text-white cursor-pointer">Option 3</button>
                     <button class="detele_card_btn hover:bg-gray-900 hover:text-white cursor-pointer">Delete</button>
@@ -72,10 +70,10 @@ function display_resource() {
             </div>
             <div class="px-3 py-2">
                 <div class="flex justify-between">
-                    <h1>${new_resource.name}</h1>
-                    <button class="bg-amber-300">Open</button>
+                    <h1 class="card-title">${new_resource.name}</h1>
+                    <button class="bg-amber-300"><a href="${new_resource.access}" target="_blank" class="card-access">Open</a></button>
                 </div>
-                <p class="text-gray-400">${new_resource.description}</p>
+                <p class="text-gray-400 card-description">${new_resource.description}</p>
             </div>
         </div>`
         
@@ -95,5 +93,58 @@ card_container.addEventListener("click", (event) => {
     } else if (event.target.classList.contains("detele_card_btn")) {
         const target_card = event.target.closest(".card");
         target_card.remove();
+    } else if (event.target.classList.contains("edit_card_btn")) {
+        const CCC = card_container.children;
+        const target_card = event.target.closest(".card");
+        [current_selected_resource, current_target_card] = display_edit_resource_form(CCC, target_card);
     }
 })
+
+// Edit resource logic
+const edit_resource_form = document.getElementById("form_edit_resource");
+const update_btn = document.getElementById("update_btn");
+const close_edit_form = document.getElementById("close_edit_form");
+
+update_btn.addEventListener("click", update_resource);
+close_edit_form.addEventListener("click", close_edit_resource_form);
+
+const name_input = edit_resource_form.querySelector("#name");
+const desc_input = edit_resource_form.querySelector("#desc");
+const link_input = edit_resource_form.querySelector("#link");
+
+// Functions
+function display_edit_resource_form(children, target) {
+    edit_resource_form.classList.remove("hidden");
+
+    const card_index = Array.from(children).indexOf(target);
+
+    const resource = resources[card_index - 1];
+    
+    name_input.value = resource.name;
+    desc_input.value = resource.description;
+    link_input.value = resource.access;
+    
+    return [resource, target];
+}
+
+let current_selected_resource;
+let current_target_card;
+
+function update_resource() {
+    current_selected_resource.name = name_input.value;
+    current_selected_resource.description = desc_input.value;
+    current_selected_resource.access = link_input.value;
+
+    current_target_card.querySelector(".card-title").textContent = name_input.value;
+    current_target_card.querySelector(".card-description").textContent = desc_input.value;
+    current_target_card.querySelector(".card-access").setAttribute('href', link_input.value);
+
+    current_selected_resource = null;
+    current_target_card = null;
+
+    close_edit_resource_form();
+}
+
+function close_edit_resource_form() {
+    edit_resource_form.classList.add("hidden");
+}
