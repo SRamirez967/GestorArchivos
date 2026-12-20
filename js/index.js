@@ -26,10 +26,10 @@ const resources = [];
 // Event listener for Add button
 const save_btn = document.getElementById("save_btn");
 
-save_btn.addEventListener("click", create_resource);
+save_btn.addEventListener("click", create_resource2);
 
 // Parameter "access" means link/file, the way we get to interact with the resource
-function create_resource() {
+function create_resource2() {
     const name = document.getElementById("name").value;
     const description = document.getElementById("desc").value;
     const access = document.getElementById("link").value;
@@ -52,7 +52,7 @@ function create_resource() {
 }
 
 // Adding it to the DOM
-function display_resource() {
+function displayResource() {
     const container = document.getElementById("add_resource_btn");
 
     const new_resource = resources[0]
@@ -79,7 +79,6 @@ function display_resource() {
         
     container.insertAdjacentHTML('afterend', HTML_resource);
 }
-
 
 // Option menu
 const card_container = document.getElementById("card_container")
@@ -148,3 +147,74 @@ function update_resource() {
 function close_edit_resource_form() {
     edit_resource_form.classList.add("hidden");
 }
+
+// ---------- FROM HERE ON WE'LL USE FASTAPI ----------
+
+// Load resources
+fetchResources();
+
+async function fetchResources() {
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/resources/`);
+
+        if (!response.ok) {
+            throw new Error("Could not fetch resources");
+        }
+
+        const data = await response.json()
+        data.forEach(display_resource)
+
+    } catch(error) {
+        console.error(error);
+    }
+}
+
+function display_resource(data) {
+    const container = document.getElementById("add_resource_btn");
+
+    const HTML_resource = `
+        <div class="card size-70 rounded-lg shadow-xl" id="${data.id}">
+            <div id="image" class="h-45 bg-[url(/imgs/placeholderimg.jpg)] bg-no-repeat bg-cover relative">
+                <button class="menu_btn text-red-700 absolute top-2 right-2 bg-amber-300">3 dots</button>
+                <div class="option_menu bg-white flex flex-col relative top-10 left-50 z-20 w-30 rounded-md shadow-md hidden">
+                    <button class="edit_card_btn hover:bg-gray-900 hover:text-white cursor-pointer">Edit</button>
+                    <button class="hover:bg-gray-900 hover:text-white cursor-pointer">Option 2</button>
+                    <button class="hover:bg-gray-900 hover:text-white cursor-pointer">Option 3</button>
+                    <button class="detele_card_btn hover:bg-gray-900 hover:text-white cursor-pointer">Delete</button>
+                </div>
+            </div>
+            <div class="px-3 py-2">
+                <div class="flex justify-between">
+                    <h1 class="card-title">${data.name}</h1>
+                    <button class="bg-amber-300"><a href="${data.access}" target="_blank" class="card-access">Open</a></button>
+                </div>
+                <p class="text-gray-400 card-description">${data.description}</p>
+            </div>
+        </div>`
+        
+    container.insertAdjacentHTML('afterend', HTML_resource);
+}
+
+async function createResources(resource) {
+    try {
+        const response = 1
+    } catch(error) {
+        console.error(error);
+    }
+}
+
+// Here we'll build the Object to later pass it in display_resource()
+function create_resource() {
+    const name = document.getElementById("name").value;
+    const description = document.getElementById("desc").value;
+    const access = document.getElementById("link").value;
+
+    new_resource = {
+        "name": name,
+        "description": description,
+        "access": access
+    }
+
+
+}
+
