@@ -19,7 +19,10 @@
 
     <div id="search-bar" class="flex flex-col justify-center px-100 py-20 space-y-6">
         <p class="text-center text-4xl">SEARCH RESOURCE</p>
-        <input class="border-2 rounded-lg">
+        <div class="border border-amber-400">
+            <input class="border-2 rounded-lg" id="search_bar">
+            <button class="border-2 cursor-pointer" id="search_btn">SEARCH</button>
+        </div>
     </div>
 
     <div class="flex flex-wrap space-x-6 space-y-6 justify-center" id="card_container">
@@ -61,18 +64,18 @@
     <div id="form_edit_resource" class="bg-gray-900/70 h-screen hidden fixed flex justify-center items-center z-50 inset-0">
         <div class="flex flex-col absolute bg-white space-y-12 w-1/2 p-10 rounded-xl">
             <div class="flex justify-between">
-                <label for="name">Nombre</label>
-                <input id="name" class="border-2 border-[#334195] rounded-md w-1/2">
+                <label for="name2">Nombre</label>
+                <input id="name2" class="border-2 border-[#334195] rounded-md w-1/2">
             </div>
             
             <div class="flex justify-between">
-                <label for="desc">Descripcion</label>
-                <input id="desc" class="border-2 border-[#334195] rounded-md w-1/2">
+                <label for="desc2">Descripcion</label>
+                <input id="desc2" class="border-2 border-[#334195] rounded-md w-1/2">
             </div>
             
             <div class="flex justify-between">
-                <label for="link">Link o Archivo</label>
-                <input id="link" class="border-2 border-[#334195] rounded-md w-1/2">
+                <label for="link2">Link o Archivo</label>
+                <input id="link2" class="border-2 border-[#334195] rounded-md w-1/2">
             </div>
             
             <div class="flex justify-evenly">
